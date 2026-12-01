@@ -1,0 +1,15 @@
+palabra
+computador
+teclado
+programa
+objeto
+herencia
+interfaz
+ventana
+archivo
+variable
+metodo
+paquete
+evento
+controlador
+modelo
