@@ -15,7 +15,7 @@ public class Main extends Application {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/hangman/view/hangman-view.fxml"));
         Parent root = loader.load();
         stage.setTitle("Hangman · El ahorcado");
-        stage.setScene(new Scene(root, 480, 420));
+        stage.setScene(new Scene(root, 640, 620));
         stage.show();
     }
 
