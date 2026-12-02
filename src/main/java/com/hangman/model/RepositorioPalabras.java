@@ -24,7 +24,7 @@ public class RepositorioPalabras {
                 .toList();
 
         if (palabras.isEmpty()) {
-            throw new IOException("El archivo palabras.txt está vacío");
+            throw new ArchivoVacioException("El archivo palabras.txt está vacío");
         }
         return palabras.get(random.nextInt(palabras.size()));
     }

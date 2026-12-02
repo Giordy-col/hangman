@@ -1,5 +1,6 @@
 package com.hangman.controller;
 
+import com.hangman.model.ArchivoVacioException;
 import com.hangman.model.Partida;
 import com.hangman.model.RepositorioHistorial;
 import com.hangman.model.RepositorioPalabras;
@@ -14,6 +15,7 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.nio.file.AccessDeniedException;
+import java.nio.file.FileSystemException;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.List;
@@ -78,6 +80,10 @@ public class HangmanController {
         String palabra;
         try {
             palabra = repositorioPalabras.elegirPalabraAleatoria();
+        } catch (ArchivoVacioException e) {
+            terminarSinPartida("El archivo palabras.txt está vacío. Agrega al menos una palabra (una por línea) "
+                    + "y pulsa «Nueva partida».");
+            return;
         } catch (NoSuchFileException e) {
             terminarSinPartida("No se encontró el archivo palabras.txt. Agrégalo y pulsa «Nueva partida» otra vez.");
             return;
@@ -85,7 +91,7 @@ public class HangmanController {
             terminarSinPartida("No hay permiso para leer palabras.txt. Revisa el archivo y vuelve a intentar.");
             return;
         } catch (IOException e) {
-            terminarSinPartida("No se pudo leer palabras.txt: " + e.getMessage());
+            terminarSinPartida("No se pudo leer palabras.txt: " + describirError(e));
             return;
         }
 
@@ -117,7 +123,7 @@ public class HangmanController {
                         registros.stream().map(this::formatearRegistro).collect(Collectors.toList()));
             }
         } catch (IOException e) {
-            lvHistorial.getItems().setAll("No se pudo leer historial.txt: " + e.getMessage());
+            lvHistorial.getItems().setAll("No se pudo leer historial.txt: " + describirError(e));
         }
     }
 
@@ -186,7 +192,8 @@ public class HangmanController {
                         resultado, partida.getErrores());
             } catch (IOException e) {
                 // El resultado (lblResultado) sigue visible; solo se informa el error
-                mostrarMensaje("No se pudo guardar el resultado en historial.txt: " + e.getMessage());
+                mostrarMensaje("No se pudo guardar el resultado en historial.txt: " + describirError(e)
+                        + " Esta partida no quedó registrada.");
             }
         }
     }
@@ -251,6 +258,23 @@ public class HangmanController {
 
     private void mostrarMensaje(String mensaje) {
         lblMensaje.setText(mensaje);
+    }
+
+    /**
+     * Traduce una IOException a una causa entendible para el usuario.
+     * (En algunas excepciones, getMessage() solo devuelve la ruta del archivo).
+     */
+    private String describirError(IOException e) {
+        if (e instanceof NoSuchFileException) {
+            return "el archivo no existe.";
+        }
+        if (e instanceof AccessDeniedException) {
+            return "no hay permiso para usar el archivo (puede estar bloqueado, ser de solo lectura o ser una carpeta).";
+        }
+        if (e instanceof FileSystemException fse && fse.getReason() != null) {
+            return fse.getReason() + ".";
+        }
+        return e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
     }
 
     /** "Sara,palabra,Victoria,2" -> "Sara · palabra · Victoria · 2 errores" */
