@@ -1,12 +1,12 @@
 # Matriz de pruebas · Hangman (Miniproyecto 2)
 
 **Repositorio:** https://github.com/Giordy-col/hangman  
-**Ejecución:** 1 de diciembre de 2026, Windows 11, IntelliJ IDEA 2026.2.3, JavaFX 17.0.10 (ejecutado con `Main` desde IntelliJ).  
-**Estados:** ✅ Pasa · ⚠️ Pasa con defecto (ver registro de corrección) · ⏳ Pendiente
+**Ejecución:** 1 y 2 de diciembre de 2026, Windows 11, IntelliJ IDEA 2026.2.3, JavaFX 17.0.10 (ejecutado con `Main` desde IntelliJ).  
+**Estados:** ✅ Pasa · ⚠️ Pasa con defecto (ver registro de corrección)
 
 > **Cómo se simularon los fallos de archivo:** `palabras.txt` e `historial.txt` se renombraron temporalmente (archivo ausente), se reemplazaron por un archivo con solo líneas en blanco (archivo vacío) o por una **carpeta con el mismo nombre** (archivo que no se puede leer ni escribir). Al terminar cada prueba se restauraron los archivos originales.
 
-## Parte 2 · Vista y controlador (Giordy)
+## Parte 2 · Vista y controlador
 
 | ID | Escenario | Condiciones iniciales | Acción | Resultado esperado | Resultado observado | Estado | Evidencia |
 |---|---|---|---|---|---|---|---|
@@ -23,16 +23,17 @@
 | G-11 | El resultado se guarda una sola vez | `historial.txt` restaurado con **5 líneas** | Ganar «computador», teclear `x` y pulsar **Ver historial** | Se agrega exactamente 1 línea; la letra posterior no agrega otra | `historial.txt` pasó de 5 a **6 líneas**; última línea `Giordy,computador,Victoria,3`; las 5 anteriores se conservan | ✅ | [captura](evidencias/P11-historial-una-linea.jpg) |
 | G-12 | Derrota al sexto error | Partida con «evento» | Teclear 6 letras que no están (A, I, U, L, W, R) | «Derrota», palabra revelada, intentos 0 | «Derrota · La palabra era: EVENTO»; letras faltantes en rojo; «Intentos restantes: 0 de 6 · Errores: 6» | ✅ | [captura](evidencias/G12-derrota-sexto-error.png) |
 
-## Parte 1 · Modelo y archivos (compañero)
+## Parte 1 · Modelo y archivos
 
 | ID | Escenario | Condiciones iniciales | Acción | Resultado esperado | Resultado observado | Estado | Evidencia |
 |---|---|---|---|---|---|---|---|
-| C-01 | Letra repetida dentro de la palabra | `palabras.txt` temporal con **solo** `palabra` | Nueva partida y teclear `a` | Se revelan las 3 posiciones: `_ a _ a _ _ a` | *Pendiente: lo ejecuta el compañero* | ⏳ | |
-| C-02 | Letra incorrecta y repetida | Partida en curso, 6 intentos | Teclear una letra incorrecta y luego repetirla | 1.ª vez: 6 → 5. 2.ª vez: 5 → 5 y mensaje «Ya probaste…» | *Pendiente* | ⏳ | |
-| C-03 | Victoria | Partida en curso | Descubrir todas las letras | «Victoria», palabra revelada, no acepta más letras | *Pendiente* | ⏳ | |
-| C-04 | Dos partidas seguidas | `historial.txt` con N líneas | Terminar 2 partidas y pulsar **Ver historial** | N + 2 líneas; la primera línea se conserva | *Pendiente* | ⏳ | |
+| C-01 | Letra repetida dentro de la palabra | `palabras.txt` temporal con **solo** `programa` (dos «A»); nombre `Prueba` | Nueva partida y teclear `a` | Se revelan las 2 posiciones de la «A» a la vez, sin descontar intentos | Casillas `_ _ _ _ _ A _ A`; «¡Bien! La letra A aparece 2 veces.»; intentos 6 de 6 | ✅ | [captura](evidencias/C01-letra-repetida-en-palabra.jpg) |
+| C-02 | Letra incorrecta y repetida | Después de C-01, 6 intentos | Teclear `z` y luego `z` otra vez | 1.ª vez: 6 → 5. 2.ª vez: 5 → 5 y aviso de letra repetida | 1.ª: «La letra Z no está en la palabra. Pierdes un intento.», intentos **6 → 5**. 2.ª: «Ya probaste la letra Z. No se descuentan intentos.», intentos **5 → 5** | ✅ | [1.ª vez](evidencias/C02a-letra-incorrecta.jpg) · [2.ª vez](evidencias/C02b-letra-repetida.jpg) |
+| C-03 | Victoria | Después de C-02 | Teclear `p`, `r`, `o`, `g`, `m` y luego `x` | «Victoria», palabra revelada; una letra más no cambia la partida | «Victoria · La palabra era: PROGRAMA»; la `x` no aparece en letras probadas y sale «La partida terminó…» | ✅ | [captura](evidencias/C03-victoria.jpg) |
+| C-04 | Dos partidas seguidas | Después de C-03; `historial.txt` con 6 líneas antes de C-03 | Pulsar **Nueva partida**, perder con 6 letras incorrectas y pulsar **Ver historial** | La partida nueva reinicia casillas, letras e intentos; queda 1 línea por partida y se conservan las anteriores | Al iniciar: casillas vacías, intentos 6 de 6, letras probadas «-». Al final, `historial.txt` pasó de 6 a **8 líneas**: `Prueba,programa,Victoria,1` y `Prueba,programa,Derrota,6`; la primera línea se conserva | ✅ | [nueva partida](evidencias/C04a-nueva-partida-reinicia.jpg) · [segunda partida](evidencias/C04b-segunda-partida.jpg) |
 
 ## Resumen
 
 - **Parte 2:** 12 pruebas ejecutadas; 10 pasaron en la primera ejecución y 2 mostraron defectos en los mensajes (G-05 y G-09). Se corrigieron y la nueva prueba pasó (ver [registros de corrección](registros-de-correccion.md)).
-- **Parte 1:** 4 pruebas pendientes del compañero.
+- **Parte 1:** 4 pruebas ejecutadas; las 4 pasaron en la primera ejecución.
+- **Total:** 16 pruebas; 14 pasaron en la primera ejecución y 2 se corrigieron (R-01 y R-02).
